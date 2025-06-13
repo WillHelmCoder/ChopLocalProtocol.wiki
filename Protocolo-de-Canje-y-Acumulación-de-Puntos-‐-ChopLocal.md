@@ -74,6 +74,7 @@ El usuario solicita redimir puntos. El dueño del restaurante valida y autoriza 
 - El usuario **no puede redimir más puntos de los que tiene** en ese restaurante.
 - No se permite redención parcial en múltiples restaurantes.
 - No se permite cashback sobre el total original, solo sobre el pago real en dinero.
+- Una cuneta solo se puede aplicar a un monedero. En mesas de muchas personas, tendrian que dividir la cuenta para que cada quien reciba sus puntos.
 
 ---
 
