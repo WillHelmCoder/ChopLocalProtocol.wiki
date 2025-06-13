@@ -12,10 +12,12 @@ EL json es tentativo pero nos da una idea de que va.
 {
   "name": "Tacos El Patrón",
   "ownerId": "user-123e4567-e89b-12d3-a456-426614174000",
+  "validated": false,
   "categories": ["mexican", "tacos", "casual"],
   "branches": [
     {
       "name": "Sucursal Centro",
+      "validated": false,
       "location": {
         "address": "Av. Reforma 100, CDMX",
         "latitude": 19.4326,
@@ -24,6 +26,7 @@ EL json es tentativo pero nos da una idea de que va.
     },
     {
       "name": "Sucursal Roma",
+      "validated": false,
       "location": {
         "address": "Calle Álvaro Obregón 150, CDMX",
         "latitude": 19.4172,
@@ -62,10 +65,11 @@ EL json es tentativo pero nos da una idea de que va.
 | `categories`           | `string[]`     | Categorías que describen el tipo de comida o experiencia. |
 | `branches`             | `array`        | Lista de sucursales con nombre y ubicación. |
 | `settings`             | `object`       | Configuraciones de lealtad para este restaurante. |
+| `validated`             | `bool`       | Indica que choplocal ya validó que la sucursal o restaurante existe. |
 
 ---
 
-## 📍 Detalles de `branches`
+## 📍 Campos obligados de `branches`
 
 Cada sucursal debe incluir:
 
@@ -100,15 +104,10 @@ Cada objeto en `rewardsForVisits` incluye:
 - Todos los puntos acumulados son específicos por restaurante.
 - Todas las sucursales son un solo restaurante y comparten las mismas configuraciones de recompensa.
 - Las configuraciones se pueden cambiar posteriormente desde el panel de administración del restaurante y fectan todas las branches.
+- Cada restaurante y cada branch deben ser validados por el equipo SOP de ChopLocal antes de activarse en el sistema.
+-La validación la haremos nosotros de forma manual desde la base de datos para no desarrollar un módulo SOP de momento
 
 ---
 
-## 🚀 Endpoint sugerido
 
-`POST /api/restaurants`
 
-Cuerpo: JSON como el mostrado arriba.
-
-Respuesta: objeto `Restaurant` creado con su `id`.
-
----
